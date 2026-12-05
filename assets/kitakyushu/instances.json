@@ -1,0 +1,110 @@
+{
+  "area": "Kitakyushu_Kokura_Central",
+  "coordinate_system": "Three.js Y-up meters (local origin shifted)",
+  "landmarks": [
+    {
+      "id": "kokura_station",
+      "name": "JR小倉駅 (南口)",
+      "type": "spawn",
+      "lat": 33.8868,
+      "lon": 130.8824,
+      "position_three_yup": [
+        -10877.756,
+        1.5,
+        -98353.492
+      ],
+      "note": "初期スポーン推奨地点"
+    },
+    {
+      "id": "kokura_castle",
+      "name": "小倉城 天守閣",
+      "type": "hero_prop",
+      "lat": 33.8844,
+      "lon": 130.8742,
+      "position_three_yup": [
+        -11636.565,
+        1.5,
+        -98088.203
+      ],
+      "note": "TripoSG/個別アセット差し替え候補"
+    },
+    {
+      "id": "riverwalk_kitakyushu",
+      "name": "リバーウォーク北九州",
+      "type": "landmark",
+      "lat": 33.8856,
+      "lon": 130.8768,
+      "position_three_yup": [
+        -11395.904,
+        1.5,
+        -98221.008
+      ],
+      "note": "紫川沿いの複合商業施設"
+    },
+    {
+      "id": "tanga_market",
+      "name": "旦過市場",
+      "type": "hero_prop",
+      "lat": 33.8806,
+      "lon": 130.8802,
+      "position_three_yup": [
+        -11082.054,
+        1.5,
+        -97666.086
+      ],
+      "note": "アーケード・提灯プロップ配置候補"
+    },
+    {
+      "id": "uomachi_gintengai",
+      "name": "魚町銀天街",
+      "type": "landmark",
+      "lat": 33.8843,
+      "lon": 130.8808,
+      "position_three_yup": [
+        -11026.074,
+        1.5,
+        -98076.383
+      ],
+      "note": "メイン商店街ストリート"
+    },
+    {
+      "id": "heiwadori_monorail",
+      "name": "北九州モノレール 平和通",
+      "type": "hero_prop",
+      "lat": 33.8832,
+      "lon": 130.8802,
+      "position_three_yup": [
+        -11081.717,
+        1.5,
+        -97954.453
+      ],
+      "note": "高架・モノレール車両配置候補"
+    },
+    {
+      "id": "murasakigawa_water",
+      "name": "紫川 水面センター",
+      "type": "water",
+      "lat": 33.884,
+      "lon": 130.8775,
+      "position_three_yup": [
+        -11331.366,
+        1.5,
+        -98043.469
+      ],
+      "note": "Three.js Waterシェーダ配置基準"
+    },
+    {
+      "id": "katsuyama_park",
+      "name": "勝山公園",
+      "type": "landmark",
+      "lat": 33.8832,
+      "lon": 130.8726,
+      "position_three_yup": [
+        -11784.731,
+        1.5,
+        -97955.297
+      ],
+      "note": "広場・街路樹インスタンス配置候補"
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "area": "Kitakyushu_Kokura_Central",
+  "credit": "国土交通省 Project PLATEAU「3D都市モデル（福岡県北九州市）」(CC BY 4.0互換) を加工して作成",
+  "epsg": 6670,
+  "world_origin_offset_blender_zup": [
+    0.0,
+    0.0,
+    -73.208
+  ],
+  "chunk_size_meters": 500.0,
+  "ao_baked": true,
+  "chunks": [
+    {
+      "id": "chunk_-2_-1",
+      "grid": [
+        -2,
+        -1
+      ],
+      "visual_glb": "chunk_-2_-1_visual.glb",
+      "collision_glb": "chunk_-2_-1_col.glb",
+      "visual_triangles": 2417,
+      "collision_triangles": 577,
+      "center_three_yup": [
+        -531.57,
+        52.578,
+        222.215
+      ],
+      "bounds_three_yup": {
+        "min": [
+          -635.53,
+          9.34,
+          -15.89
+        ],
+        "max": [
+          -427.61,
+          95.81,
+          460.33
+        ]
+      }
+    },
+    {
+      "id": "chunk_-2_0",
+      "grid": [
+        -2,
+        0
+      ],
+      "visual_glb": "chunk_-2_0_visual.glb",
+      "collision_glb": "chunk_-2_0_col.glb",
+      "visual_triangles": 832,
+      "collision_triangles": 341,
+      "center_three_yup": [
+        -527.887,
+        41.598,
+        -247.737
+      ],
+      "bounds_three_yup": {
+        "min": [
+          -588.62,
+          9.99,
+          -509.95
+        ],
+        "max": [
+          -467.15,
+          73.21,
+          14.48
+        ]
+      }
+    },
+    {
+      "id": "chunk_-2_1",
+      "grid": [
+        -2,
+        1
+      ],
+      "visual_glb": "chunk_-2_1_visual.glb",
+      "collision_glb": null,
+      "visual_triangles": 1,
+      "collision_triangles": 0,
+      "center_three_yup": [
+        -558.562,
+        73.208,
+        -504.119
+      ],
+      "bounds_three_yup": {
+        "min": [
+          -562.15,
+          73.21,
+          -509.95
+        ],
+        "max": [
+          -554.98,
+          73.21,
+          -498.29
+        ]
+      }
+    },
+    {
+      "id": "chunk_-1_-1",
+      "grid": [
+        -1,
+        -1
+      ],
+      "visual_glb": "chunk_-1_-1_visual.glb",
+      "collision_glb": "chunk_-1_-1_col.glb",
+      "visual_triangles": 42386,
+      "collision_triangles": 6026,
+      "center_three_yup": [
+        -272.252,
+        60.896,
+        214.485
+      ],
+      "bounds_three_yup": {
+        "min": [
+          -578.83,
+          0.5,
+          -62.36
+        ],
+        "max": [
+          34.33,
+          121.29,
+          491.33
+        ]
+      }
+    },
+    {
+      "id": "chunk_-1_0",
+      "grid": [
+        -1,
+        0
+      ],
+      "visual_glb": "chunk_-1_0_visual.glb",
+      "collision_glb": "chunk_-1_0_col.glb",
+      "visual_triangles": 22348,
+      "collision_triangles": 4268,
+      "center_three_yup": [
+        -234.139,
+        73.208,
+        -213.491
+      ],
+      "bounds_three_yup": {
+        "min": [
+          -527.29,
+          0.0,
+          -532.66
+        ],
+        "max": [
+          59.01,
+          146.42,
+          105.68
+        ]
+      }
+    },
+    {
+      "id": "chunk_-1_1",
+      "grid": [
+        -1,
+        1
+      ],
+      "visual_glb": "chunk_-1_1_visual.glb",
+      "collision_glb": "chunk_-1_1_col.glb",
+      "visual_triangles": 17,
+      "collision_triangles": 4,
+      "center_three_yup": [
+        -274.746,
+        73.208,
+        -501.648
+      ],
+      "bounds_three_yup": {
+        "min": [
+          -446.99,
+          73.21,
+          -538.27
+        ],
+        "max": [
+          -102.51,
+          73.21,
+          -465.02
+        ]
+      }
+    },
+    {
+      "id": "chunk_0_-2",
+      "grid": [
+        0,
+        -2
+      ],
+      "visual_glb": "chunk_0_-2_visual.glb",
+      "collision_glb": "chunk_0_-2_col.glb",
+      "visual_triangles": 7,
+      "collision_triangles": 3,
+      "center_three_yup": [
+        157.507,
+        73.208,
+        513.907
+      ],
+      "bounds_three_yup": {
+        "min": [
+          62.75,
+          73.21,
+          487.1
+        ],
+        "max": [
+          252.27,
+          73.21,
+          540.72
+        ]
+      }
+    },
+    {
+      "id": "chunk_0_-1",
+      "grid": [
+        0,
+        -1
+      ],
+      "visual_glb": "chunk_0_-1_visual.glb",
+      "collision_glb": "chunk_0_-1_col.glb",
+      "visual_triangles": 18282,
+      "collision_triangles": 3355,
+      "center_three_yup": [
+        252.773,
+        42.273,
+        241.9
+      ],
+      "bounds_three_yup": {
+        "min": [
+          -34.89,
+          0.5,
+          -42.26
+        ],
+        "max": [
+          540.43,
+          84.04,
+          526.06
+        ]
+      }
+    },
+    {
+      "id": "chunk_0_0",
+      "grid": [
+        0,
+        0
+      ],
+      "visual_glb": "chunk_0_0_visual.glb",
+      "collision_glb": "chunk_0_0_col.glb",
+      "visual_triangles": 16680,
+      "collision_triangles": 3204,
+      "center_three_yup": [
+        284.06,
+        73.447,
+        -254.271
+      ],
+      "bounds_three_yup": {
+        "min": [
+          -34.89,
+          0.48,
+          -540.72
+        ],
+        "max": [
+          603.01,
+          146.42,
+          32.18
+        ]
+      }
+    },
+    {
+      "id": "chunk_0_1",
+      "grid": [
+        0,
+        1
+      ],
+      "visual_glb": "chunk_0_1_visual.glb",
+      "collision_glb": "chunk_0_1_col.glb",
+      "visual_triangles": 14,
+      "collision_triangles": 3,
+      "center_three_yup": [
+        274.433,
+        73.208,
+        -508.552
+      ],
+      "bounds_three_yup": {
+        "min": [
+          187.13,
+          73.21,
+          -540.72
+        ],
+        "max": [
+          361.73,
+          73.21,
+          -476.38
+        ]
+      }
+    },
+    {
+      "id": "chunk_1_-1",
+      "grid": [
+        1,
+        -1
+      ],
+      "visual_glb": "chunk_1_-1_visual.glb",
+      "collision_glb": "chunk_1_-1_col.glb",
+      "visual_triangles": 3775,
+      "collision_triangles": 629,
+      "center_three_yup": [
+        536.163,
+        40.971,
+        235.503
+      ],
+      "bounds_three_yup": {
+        "min": [
+          439.93,
+          8.73,
+          -16.0
+        ],
+        "max": [
+          632.39,
+          73.21,
+          487.01
+        ]
+      }
+    },
+    {
+      "id": "chunk_1_0",
+      "grid": [
+        1,
+        0
+      ],
+      "visual_glb": "chunk_1_0_visual.glb",
+      "collision_glb": "chunk_1_0_col.glb",
+      "visual_triangles": 1365,
+      "collision_triangles": 328,
+      "center_three_yup": [
+        492.669,
+        40.625,
+        -238.746
+      ],
+      "bounds_three_yup": {
+        "min": [
+          349.81,
+          8.04,
+          -487.01
+        ],
+        "max": [
+          635.53,
+          73.21,
+          9.51
+        ]
+      }
+    }
+  ]
+}

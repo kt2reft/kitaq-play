@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>KITA-Q OPENWORLD - Phase A Solid City (PLATEAU × GSI × OSM)</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0d121c;
+        font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+        user-select: none;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #api-key-banner {
+        display: none;
+        position: fixed;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 18px;
+        background: rgba(145, 32, 32, 0.92);
+        color: #fff3f3;
+        border: 1px solid rgba(255, 160, 160, 0.55);
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+        z-index: 30;
+      }
+      #hud {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        max-width: 490px;
+        padding: 9px 12px;
+        background: rgba(12, 16, 26, 0.82);
+        color: #eef3ff;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        pointer-events: auto;
+        backdrop-filter: blur(8px);
+        z-index: 10;
+      }
+      .hud-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .hud-row:first-child {
+        margin-top: 0;
+      }
+      .hud-drawer {
+        margin-top: 7px;
+        padding-top: 7px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 11.5px;
+        line-height: 1.55;
+        color: #d7e2f8;
+      }
+      .hud-warp-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .hud-badge {
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .hud-badge.google {
+        background: rgba(66, 165, 245, 0.22);
+        color: #7cc4ff;
+        border: 1px solid rgba(66, 165, 245, 0.48);
+      }
+      .hud-badge.solid {
+        background: rgba(56, 211, 153, 0.22);
+        color: #88f7cb;
+        border: 1px solid rgba(56, 211, 153, 0.5);
+      }
+      .hud-badge.warn {
+        background: rgba(255, 118, 118, 0.22);
+        color: #ff9c9c;
+        border: 1px solid rgba(255, 118, 118, 0.48);
+      }
+      .hud-btn {
+        appearance: none;
+        background: rgba(255, 255, 255, 0.08);
+        color: #dce6ff;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 6px;
+        padding: 4px 9px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .hud-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .hud-btn.active {
+        background: rgba(88, 166, 255, 0.28);
+        border-color: #7cc0ff;
+        color: #ffffff;
+        font-weight: 600;
+      }
+      .hud-btn.mode {
+        background: rgba(80, 210, 155, 0.18);
+        border-color: rgba(80, 210, 155, 0.45);
+        color: #9bf5cc;
+        font-weight: 600;
+      }
+      .hud-btn.warp {
+        color: #a9d1ff;
+        font-size: 11.5px;
+        text-align: left;
+      }
+      .hud-btn.nav {
+        background: rgba(66, 165, 245, 0.2);
+        border-color: rgba(124, 196, 255, 0.5);
+        color: #a8daff;
+        font-weight: 600;
+      }
+      .hud-color-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 7px;
+      }
+      .hud-color-chip {
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.28);
+        cursor: pointer;
+        padding: 0;
+      }
+      .hud-color-chip.active {
+        border-color: #ffffff;
+        box-shadow: 0 0 0 2px rgba(124, 192, 255, 0.8);
+      }
+      .hud-color-chip.auto {
+        width: auto;
+        border-radius: 6px;
+        padding: 2px 7px;
+        font-size: 10.5px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #dce6ff;
+      }
+      .hud-vehicle-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        max-height: 270px;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+      .hud-vehicle-card {
+        appearance: none;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        text-align: left;
+        background: rgba(255, 255, 255, 0.06);
+        color: #dce6ff;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 7px;
+        padding: 6px 8px;
+        cursor: pointer;
+        transition: background 0.14s ease, border-color 0.14s ease;
+      }
+      .hud-vehicle-card:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .hud-vehicle-card.active {
+        background: rgba(88, 166, 255, 0.24);
+        border-color: #7cc0ff;
+      }
+      .hud-vehicle-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 4px;
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+      .hud-vehicle-tag {
+        font-size: 9.5px;
+        font-weight: 600;
+        padding: 1px 4px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #b8cdf2;
+      }
+      .hud-vehicle-stats {
+        display: grid;
+        grid-template-columns: 16px 1fr;
+        align-items: center;
+        gap: 2px 4px;
+        font-size: 9.5px;
+        color: #a9badb;
+      }
+      .hud-stat-track {
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+      .hud-stat-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #60a5fa, #34d399);
+      }
+      .hud-vehicle-hint {
+        font-size: 9.5px;
+        color: #93c5fd;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #controls-hint {
+        position: fixed;
+        bottom: 12px;
+        left: 12px;
+        padding: 8px 12px;
+        background: rgba(10, 14, 22, 0.72);
+        color: #cdd8ee;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        font-size: 11px;
+        pointer-events: none;
+        z-index: 10;
+      }
+      #credit {
+        position: fixed;
+        bottom: 12px;
+        right: 12px;
+        max-width: 48vw;
+        padding: 5px 9px;
+        background: rgba(0, 0, 0, 0.62);
+        color: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 4px;
+        font-size: 10.5px;
+        pointer-events: none;
+        z-index: 10;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/main-BZUDNrbh.js"></script>
+  </head>
+  <body>
+    <div id="hud">Initializing Local Solid City (PLATEAU × GSI × OSM)...</div>
+    <div id="controls-hint">
+      画面クリック/ドラッグ: 視点 | C: カメラ視点 | V: 歩行/飛行 | F: 乗る/降りる | E: 車両アクション | G: 車種 | WASD: 移動 | Space / Ctrl: ジャンプ・上下 | Shift: 高速 | F1〜F3: 時間帯 | F6: 品質 | Shift+矢印: 建物XZ微調整 | [ / ]: 建物高 | H: HUD | 1〜8: ワープ
+    </div>
+    <div id="credit">© 国土地理院（シームレス空中写真） / 国土交通省 Project PLATEAU（北九州市） / © OpenStreetMap contributors</div>
+  </body>
+</html>

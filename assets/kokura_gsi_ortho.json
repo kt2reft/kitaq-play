@@ -1,0 +1,30 @@
+{
+  "source": "国土地理院 シームレス空中写真 (seamlessphoto)",
+  "zoom": 18,
+  "originLat": 33.8868,
+  "originLon": 130.8824,
+  "tileRange": {
+    "txMin": 226368,
+    "txMax": 226386,
+    "tyMin": 104809,
+    "tyMax": 104825,
+    "cols": 19,
+    "rows": 17
+  },
+  "imageWidth": 4096,
+  "imageHeight": 3665,
+  "boundsGeo": {
+    "north": 33.896637128110214,
+    "south": 33.87725673930017,
+    "west": 130.869140625,
+    "east": 130.89523315429688
+  },
+  "boundsLocalXZ": {
+    "minX": -1225.076,
+    "maxX": 1185.962,
+    "minZ": -1092.513,
+    "maxZ": 1059.72
+  },
+  "fetchedAt": "2026-11-26T15:31:53.206Z",
+  "projection": "EPSG:6670"
+}

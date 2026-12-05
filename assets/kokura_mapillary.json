@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "projection": "EPSG:6670",
+    "originLat": 33.8868,
+    "originLon": 130.8824,
+    "source": "fallback",
+    "enabled": false,
+    "fetchedAt": "2026-11-27T12:10:29.420Z"
+  },
+  "trafficSigns": [],
+  "streetPoints": []
+}
